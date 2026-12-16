@@ -2,7 +2,7 @@
 
 The car arrives covered in snow foam. Wipe it off with a finger, then tap the panels you want protected and watch the film roll over them. The price and the days add up as you go, and the quote leaves as a tidy WhatsApp message.
 
-English and Persian. Panels, prices, films, colours and the WhatsApp number are in `config.js`. `?for=Studio name&c=0a3d2e&lang=fa` shows it with another studio's name and colour; `?clean` skips the wash.
+English and Persian. Panels, prices, films, colours and the WhatsApp number are in `config.js`. `?for=Studio name&c=0a3d2e&lang=fa` shows it with another studio's name and colour; `cur=GBP` (also EUR, AED, CAD, AUD) changes the currency sign of the sample prices; `?clean` skips the wash.
 
 The foam is a small 3D grid read by the shaders, so any part of the car can be wiped without seams. Where 3D is missing, the price list still works.
 
