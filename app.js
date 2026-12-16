@@ -6,7 +6,7 @@ const $ = (id) => document.getElementById(id), clamp = (v, a, b) => Math.min(b, 
 const q = new URLSearchParams(location.search), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 let lang = q.get('lang') === 'fa' ? 'fa' : 'en';
 const CUR = /^(USD|GBP|EUR|AED|CAD|AUD)$/.test(q.get('cur') || '') ? q.get('cur') : STUDIO.currency;
-const name = (q.get('for') || STUDIO.name).trim().slice(0, 32), w = () => WORDS[lang], t = (o) => o[lang], num = (n) => new Intl.NumberFormat(lang === 'fa' ? 'fa-IR' : 'en-US').format(n), cash = (n) => (lang === 'fa' ? `${num(n)} دلار` : new Intl.NumberFormat('en-US', { style: 'currency', currency: CUR, maximumFractionDigits: 0 }).format(n));
+const name = (q.get('for') || STUDIO.name).trim().slice(0, 32), w = () => WORDS[lang], t = (o) => o[lang], num = (n) => new Intl.NumberFormat(lang === 'fa' ? 'fa-IR' : 'en-US').format(n), cash = (n) => (lang === 'fa' ? `${num(n)} ${{ USD: 'دلار', GBP: 'پوند', EUR: 'یورو', AED: 'درهم', CAD: 'دلار کانادا', AUD: 'دلار استرالیا' }[CUR] || CUR}` : new Intl.NumberFormat('en-US', { style: 'currency', currency: CUR, maximumFractionDigits: 0 }).format(n));
 if (/^[0-9a-f]{6}$/i.test(q.get('c') || '')) { const c = new THREE.Color(`#${q.get('c')}`), h = {}; c.getHSL(h); c.setHSL(h.h, h.s, clamp(h.l, 0.16, 0.44)); document.documentElement.style.setProperty('--room', `#${c.getHexString()}`); document.documentElement.style.setProperty('--deep', `#${c.clone().multiplyScalar(0.45).getHexString()}`); }
 const room = getComputedStyle(document.documentElement).getPropertyValue('--room').trim();
 const pick = { parts: new Set(), film: 'clear', colour: Object.keys(COLOURS)[0], extras: new Set() };
