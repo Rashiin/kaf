@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Studio Kaf | Wipe the foam, price the film</title>
+<meta name="description" content="A car detailing studio you can touch. Wipe the foam off a 3D car, tap the panels you want protected and send the quote on WhatsApp.">
+<meta name="theme-color" content="#1846f5">
+<meta property="og:title" content="Wipe off the foam">
+<meta property="og:description" content="Clean a 3D car with your finger, then price its protection film panel by panel.">
+<meta property="og:image" content="https://rashiin.github.io/kaf/cover.jpg">
+<meta property="og:url" content="https://rashiin.github.io/kaf/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231846f5'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='12' cy='18' r='7'/%3E%3Ccircle cx='21' cy='20' r='5'/%3E%3Ccircle cx='20' cy='11' r='4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="fonts/rubik-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body class="loading">
+<canvas id="view" aria-hidden="true"></canvas>
+<header><strong id="brand" dir="auto">Studio Kaf</strong><button id="lang" type="button">فارسی</button></header>
+<main>
+  <div id="say"><h1 id="title">Wipe off the foam</h1><p id="how">Drag across the car. Drag beside it to walk around.</p></div>
+  <div id="wash"><output id="pct"></output><button id="rinse" type="button" class="big">Rinse the rest</button></div>
+  <form id="sheet" hidden></form>
+</main>
+<p id="load" role="status"><span></span><i><b></b></i></p>
+<script type="module" src="app.js"></script>
+</body>
+</html>
